@@ -3,26 +3,36 @@ layout: default
 title: Writing
 description: Notes by Samir Thapa on building backends.
 ---
-<main class="desktop">
-  <section class="win">
+<main class="desktop wide">
+  <section class="win blog-index">
     <header class="tb"><h2>writing/</h2></header>
+    <div class="toolbar">
+      <a class="tbtn" href="{{ '/' | relative_url }}">&larr; Desktop</a>
+      <a class="tbtn" href="{{ '/blog/feed.xml' | relative_url }}">Feed</a>
+    </div>
     <div class="body">
-      <p class="back"><a href="{{ '/' | relative_url }}">&larr; Home</a></p>
-      <h1>Writing</h1>
+      <div class="blog-intro">
+        <h1>Writing</h1>
+        <p>Notes on building backends and the tools I use.</p>
+      </div>
       {% if site.posts.size > 0 %}
-      <ul class="posts">
+      <div class="blog-h"><span></span><span>Name</span><span>Labels</span><span style="text-align:right">Created</span></div>
+      <ul class="blog-list">
         {% for post in site.posts %}
         <li>
-          <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          <span class="when">{{ post.date | date: "%b %-d, %Y" }}{% if post.tags.size > 0 %} · {{ post.tags | join: ", " }}{% endif %}</span>
-          {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+          <a class="blog-row" href="{{ post.url | relative_url }}">
+            <svg aria-hidden="true"><use href="#i-doc"/></svg>
+            <span><span class="name">{{ post.title }}</span>{% if post.description %}<span class="sum">{{ post.description }}</span>{% endif %}</span>
+            <span class="tags">{{ post.tags | join: ", " }}</span>
+            <span class="date">{{ post.date | date: "%b %-d, %Y" }}</span>
+          </a>
         </li>
         {% endfor %}
       </ul>
       {% else %}
-      <p>No posts yet.</p>
+      <p class="blog-empty">No posts yet.</p>
       {% endif %}
-      <p class="when"><a href="{{ '/blog/feed.xml' | relative_url }}">Subscribe by feed</a></p>
     </div>
+    <div class="blog-foot"><span>{{ site.posts.size }} item{% if site.posts.size != 1 %}s{% endif %}</span><a href="{{ '/blog/feed.xml' | relative_url }}">Subscribe by feed</a></div>
   </section>
 </main>

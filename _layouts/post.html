@@ -3,18 +3,41 @@ layout: default
 ---
 {% assign words = content | number_of_words %}
 {% assign mins = words | divided_by: 200 | plus: 1 %}
-<main class="desktop">
+<main class="desktop wide">
   <article class="win post">
     <header class="tb"><h2>{{ page.slug }}.md</h2></header>
+    <div class="toolbar">
+      <a class="tbtn" href="{{ '/blog/' | relative_url }}">&larr; Writing</a>
+      <a class="tbtn" href="{{ '/' | relative_url }}">Desktop</a>
+      <span class="toolbar-info">{{ mins }} min read</span>
+    </div>
     <div class="body">
-      <p class="back"><a href="{{ '/blog/' | relative_url }}">&larr; All posts</a></p>
-      <h1>{{ page.title }}</h1>
-      <p class="when">{{ page.date | date: "%b %-d, %Y" }} · {{ mins }} min read{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
-      <div class="prose">{{ content }}</div>
+      <header class="doc-head">
+        <h1>{{ page.title }}</h1>
+        {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+        <dl class="info">
+          <div><dt>Created</dt><dd>{{ page.date | date: "%b %-d, %Y" }}</dd></div>
+          <div><dt>Reading</dt><dd>{{ mins }} min</dd></div>
+          {% if page.tags.size > 0 %}<div><dt>Labels</dt><dd>{% for t in page.tags %}<span class="label">{{ t }}</span>{% endfor %}</dd></div>{% endif %}
+        </dl>
+      </header>
+      <div class="post-grid">
+        <div class="prose" id="prose">{{ content }}</div>
+        <aside class="outline" id="outline" hidden aria-label="Outline">
+          <div class="outline-t">Outline</div>
+          <ol id="outline-list"></ol>
+        </aside>
+      </div>
       <nav class="pn" aria-label="More posts">
-        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
-        {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
+        {% if page.previous %}<a class="tbtn" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+        {% if page.next %}<a class="tbtn" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
       </nav>
+    </div>
+    <div class="docbar" aria-hidden="true">
+      <span class="docbar-sec" id="docbar-sec">{{ page.title }}</span>
+      <span class="meter"><i id="meter-fill"></i></span>
+      <span class="docbar-pct" id="docbar-pct">0%</span>
     </div>
   </article>
 </main>
+<script src="{{ '/js/post.js' | relative_url }}"></script>

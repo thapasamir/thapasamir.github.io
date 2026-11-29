@@ -3,14 +3,22 @@ layout: default
 title: Backend Engineer
 desk: true
 ---
+<div class="phone-hero">
+  <p class="ph-name">Samir Thapa</p>
+  <p class="ph-role">Backend engineer · Kathmandu, Nepal</p>
+  <p class="ph-actions"><a class="btn" href="{{ '/cv/Samir_Thapa_CV.pdf' | relative_url }}?v=20261129" download>Download CV</a> <a class="btn" href="mailto:samirthapa61622845@gmail.com">Email me</a></p>
+</div>
+
 <nav class="icons" id="icons" aria-label="Sections">
   <a class="ico" href="#about" data-win="about"><svg aria-hidden="true"><use href="#i-disk"/></svg><span><b class="l-d">Samir HD</b><b class="l-m">About</b></span></a>
   <a class="ico" href="#job-a5" data-win="experience"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Experience</span></a>
   <a class="ico" href="#skills" data-win="skills"><svg aria-hidden="true"><use href="#i-chip"/></svg><span>Skills</span></a>
+  <a class="ico" href="#projects" data-win="projects"><svg aria-hidden="true"><use href="#i-term"/></svg><span>Projects</span></a>
   <a class="ico" href="#writing" data-win="writing"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Writing</span></a>
   <a class="ico" href="#contact" data-win="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a>
+  <a class="ico trash-ico" href="#trash" data-win="trash"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span></a>
 </nav>
-<a class="ico trash-ico" href="#trash" data-win="trash"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span></a>
+<div class="hint" id="hint" hidden><button type="button" aria-label="Dismiss hint">&times;</button>Double-click an icon to open it. You can drag icons and windows around.</div>
 
 <main class="desktop" id="desktop">
 
@@ -21,8 +29,8 @@ desk: true
 <p>I love solving complex backend problems: lots of data, many customers on one system, several services that have to agree with each other. I spend time understanding the problem first, because that is how I find a better solution.</p>
 <p>I like writing code that is easy to read, and building systems that keep working as they grow. I pick a tool because the problem needs it, not because it is new.</p>
 <p>I use AI coding tools to move faster, but I read and understand everything before it ships. I don't vibe code.</p>
-<p class="status"><span class="led" aria-hidden="true"></span>Right now: backend developer at A5 SYNC, remote for a US company.</p>
-<p class="actions"><a class="btn" href="{{ '/cv/Samir_Thapa_CV.pdf' | relative_url }}?v=20261124" download>Download CV</a> <a class="btn" href="#job-a5" data-win="experience">See experience</a> <a class="btn" href="#contact" data-win="contact">Get in touch</a></p>
+<p class="status"><span class="led" aria-hidden="true"></span>Right now: founding engineer at A5 Sync, leading a team of 5. Remote, for a US company.</p>
+<p class="actions"><a class="btn" href="{{ '/cv/Samir_Thapa_CV.pdf' | relative_url }}?v=20261129" download>Download CV</a> <a class="btn" href="#job-a5" data-win="experience">See experience</a> <a class="btn" href="#contact" data-win="contact">Get in touch</a></p>
 {% endcapture %}
 {% include window.html id="about" title="about.txt" x=40 y=20 w=560 content=c %}
 
@@ -37,22 +45,20 @@ desk: true
 {% include window.html id="experience" class="folder folder-only-desk flush" title="experience/" x=230 y=110 w=420 content=c status="3 items" %}
 
 {% capture c %}
-<h3>Backend Developer, A5 SYNC</h3>
-<p class="when">Feb 2025 – present · US (remote) · full-time</p>
-<p>An eCommerce platform where companies sell products sourced from many vendors. I build its backend.</p>
+<h3>Founding Software Engineer, A5 Sync</h3>
+<p class="when">Feb 2025 – present · Illinois, US (remote) · full-time</p>
+<p>I'm rebuilding A5 Sync, a multi-vendor eCommerce platform, from scratch. I lead five engineers across the storefront, the reseller dashboard and the fulfillment platform, and I work on both the frontend and the backend.</p>
 <ul>
-  <li>The catalog holds millions of products from several vendors, and every company's data has to stay separate. I built the multi-tenant backend behind listing, quoting, orders and fulfillment.</li>
-  <li>Product data comes from three vendor FTP servers. I wrote the pipelines that fetch it, parse it, check it and sync millions of SKUs, so the catalog stays accurate.</li>
-  <li>Companies can sign up and manage their own catalogs, listings, orders and quotes without our help.</li>
-  <li>Built an API Builder. Each reseller can create and publish their own data APIs just by configuring them, with no code. Every API checks its results before returning them, so outside users get consistent data.</li>
-  <li>Built a warehouse management system that tracks every item in stock: receiving, putaway, order picking and stock reservations. Inventory and locations can be bulk-imported from Excel.</li>
-  <li>Built subscriptions and recurring billing. A recurring quote turns into a subscription, and each renewal is generated on schedule with no manual work.</li>
-  <li>Built an organization merge that combines duplicate customer accounts and safely moves their quotes, orders, payments and pricing. It runs as a background job and emails the account owners a summary.</li>
+  <li>The platform has handled $15M+ in sales for an enterprise client. 8 MSPs and resellers are onboarded, and each manages its own catalogs, orders, quotes and fulfillment with its data kept separate.</li>
+  <li>The catalog holds millions of products from several vendors. I built the multi-tenant backend behind listing, quoting, orders and fulfillment.</li>
   <li>The services are written in Node.js and TypeScript. They use PostgreSQL, Redis for caching and RabbitMQ for background events.</li>
-  <li>Search runs on Elasticsearch, so a typo still finds the product. I also built the filters and tuned the ranking.</li>
-  <li>I also integrated a payment gateway, set up a two-way sync with HubSpot, and added product listing to Amazon Seller Central through its API.</li>
+  <li>Product data comes from three vendor FTP servers. I wrote the pipelines that fetch it, parse it, check it and sync millions of SKUs, so the catalog stays accurate.</li>
+  <li>Built a warehouse management system: receiving, putaway, picking and stock reservations. I also built recurring billing, where a recurring quote becomes a subscription and renewals are generated automatically.</li>
+  <li>Built a no-code API Builder. Each reseller publishes their own data APIs just by configuring them, and every API checks its results before returning them.</li>
+  <li>Built an organization merge for duplicate accounts. A background job safely moves quotes, orders, payments and pricing, then emails the account owners a summary.</li>
+  <li>Search runs on Elasticsearch, so a typo still finds the product. I also integrated a payment gateway, a two-way HubSpot sync and automatic listing on Amazon Seller Central.</li>
 </ul>
-<p class="tech">Node.js, TypeScript, Express, PostgreSQL, Redis, RabbitMQ, Elasticsearch</p>
+<p class="tech">Node.js, TypeScript, Express, PostgreSQL, Redis, RabbitMQ, Elasticsearch, HubSpot API, Amazon Seller Central API</p>
 {% endcapture %}
 {% include window.html id="job-a5" class="doc" title="A5 SYNC.txt" x=270 y=48 w=620 content=c %}
 
@@ -61,10 +67,10 @@ desk: true
 <p class="when">Nov 2022 – May 2026 · Australia (remote) · part-time</p>
 <p>Software for construction companies: billing, timesheets, payroll and supplier invoices. I worked on the backend part-time for three and a half years.</p>
 <ul>
-  <li>Moved the app from one customer per deployment to multi-tenant. That meant keeping each customer's data separate, adding role-based access, and adding JWT login with two-factor.</li>
+  <li>Led the move of about 200 clients from one server per client to a multi-tenant setup, which cut infrastructure costs by 93%. I also changed every ID from integers to UUIDs and added tenant isolation, role-based access and JWT login with two-factor.</li>
   <li>Built the supplier merge, which changes data in several services and databases at once. It uses the Saga pattern: each step is tracked, and if one fails the earlier steps are undone.</li>
   <li>Moved billing, timesheets and third-party integrations onto AWS SQS, so each can slow down or fail without taking the main app with it.</li>
-  <li>Set up a primary and replica database with load balancing, so the app stays quick when traffic is high.</li>
+  <li>Set up a primary and replica PostgreSQL database with read load balancing, so the app stays quick when traffic is high.</li>
   <li>Built invoice OCR that learns. When a user corrects a supplier match, the correction is stored as an embedding and used to suggest the right supplier next time.</li>
   <li>Built document search: semantic search over a vector database, image similarity, and LLM summaries and questions over uploaded files. I also built Spotlight, a search box where you describe what you want to do and it finds the feature.</li>
   <li>Built PDF export for large reports on AWS Lambda. It runs in the background and streams progress to the user over WebSockets. I also added real-time notifications on web (WebSockets) and mobile (Firebase Cloud Messaging).</li>
@@ -83,17 +89,61 @@ desk: true
 
 {% capture c %}
 <dl class="skills">
-  <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Go, SQL</dd>
-  <dt>Frameworks</dt><dd>Django, FastAPI, Node.js / Express, Pandas</dd>
-  <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, vector databases</dd>
-  <dt>AWS</dt><dd>Lambda, ECS, EC2, S3, SQS, SNS, RDS, CloudWatch, CloudFront</dd>
-  <dt>Queues, real time</dt><dd>SQS, RabbitMQ, Celery, WebSockets, Firebase Cloud Messaging</dd>
-  <dt>Design</dt><dd>Multi-tenancy, microservices, event-driven design, Saga pattern, DDD, REST</dd>
-  <dt>AI and search</dt><dd>LLMs, embeddings, semantic and multimodal search, NLP</dd>
-  <dt>Tools, testing</dt><dd>Docker, Jenkins, CI/CD, Linux, Pytest, Selenium, Behave, Locust, Django Silk</dd>
+  <dt>Languages</dt><dd>Python, TypeScript, JavaScript, Go, SQL. Also Rust, Elixir, Swift, Kotlin</dd>
+  <dt>Backend</dt><dd>Django, FastAPI, Node.js, Express, Fastify, Celery, REST APIs, WebSockets</dd>
+  <dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch, SQLite, vector databases (ChromaDB)</dd>
+  <dt>Cloud, DevOps</dt><dd>AWS (Lambda, ECS, EC2, S3, SQS, SNS, RDS, CloudWatch, CloudFront), Docker, Jenkins, CI/CD, Linux, Prometheus</dd>
+  <dt>Design</dt><dd>Multi-tenancy, microservices, event-driven design, Saga pattern, outbox pattern, DDD, RabbitMQ, AWS SQS</dd>
+  <dt>AI and search</dt><dd>LLMs (OpenAI and Claude APIs), embeddings, RAG, semantic and hybrid search, OCR pipelines, real-time voice AI, llama.cpp</dd>
+  <dt>Frontend</dt><dd>React, Next.js, Svelte</dd>
+  <dt>Testing</dt><dd>Pytest, Testcontainers, Selenium, Behave (BDD), Locust load testing, Django Silk</dd>
 </dl>
 {% endcapture %}
 {% include window.html id="skills" title="skills.md" x=160 y=120 w=540 content=c %}
+
+{% capture c %}
+<article class="proj">
+  <h3>Tern</h3>
+  <p class="when">Go · <a href="https://github.com/thapasamir/tern">github.com/thapasamir/tern</a></p>
+  <p>A webhook delivery platform for many tenants. Events go through a Postgres outbox and a Redis queue, so none are lost if the process crashes. Delivery is at-least-once, with retries, exponential backoff, idempotency keys and HMAC-SHA256 signatures. Each tenant gets rate limits and encrypted secrets, and there is protection against SSRF. It has Prometheus metrics and Testcontainers integration tests.</p>
+</article>
+<article class="proj">
+  <h3>Reps</h3>
+  <p class="when">Next.js, Fastify, Deepgram, OpenAI / Claude</p>
+  <p>Practice job interviews by voice. You give it a job description and your resume, and it runs a live two-way mock interview where you can interrupt it. It scores your answers on relevance, STAR structure and depth. The speech-to-text, LLM and text-to-speech providers can be swapped.</p>
+</article>
+<article class="proj">
+  <h3>AI Terminal</h3>
+  <p class="when">Rust · <a href="https://github.com/thapasamir/atimit">github.com/thapasamir/atimit</a></p>
+  <p>An AI terminal assistant that works offline. A quantized coding model runs on your own machine with llama.cpp. It gives ghost-text autocomplete and turns plain English into commands, through a FastAPI layer with caching and request deduplication. The target is suggestions in 70-250 ms.</p>
+</article>
+<article class="proj">
+  <h3>Godis</h3>
+  <p class="when">Go · <a href="https://github.com/thapasamir/godis">github.com/thapasamir/godis</a></p>
+  <p>A Redis-like key-value store built from scratch. It has a text command protocol, an append-only log for persistence, and master-replica replication.</p>
+</article>
+<article class="proj">
+  <h3>Pastry</h3>
+  <p class="when">Swift, Python · <a href="https://github.com/thapasamir/pastry">github.com/thapasamir/pastry</a></p>
+  <p>A clipboard manager for macOS that searches by meaning. Press ⌘⇧V and look through your clipboard history by describing what you copied, not by keyword. It runs completely on your Mac: SwiftUI and Python, embeddings stored in ChromaDB, and no network calls.</p>
+</article>
+<article class="proj">
+  <h3>Scout</h3>
+  <p class="when">Swift, Core ML · <a href="https://github.com/thapasamir/scout-releases">github.com/thapasamir/scout-releases</a></p>
+  <p>Screenshot search for macOS. It sits in the menu bar, watches your screenshot folders and indexes every new image. You can search by the text inside a screenshot, by what you remember seeing, or both at once. It sorts screenshots into categories like code, terminal, chat and design, groups them into topic clusters, and shows them in Spotlight. Reading, search and classification all run on your Mac, with no network requests.</p>
+</article>
+<article class="proj">
+  <h3>Sketchy</h3>
+  <p class="when">Elixir, Phoenix · <a href="https://github.com/thapasamir/sketchy">github.com/thapasamir/sketchy</a></p>
+  <p>A real-time multiplayer game, with the backend written in Elixir and Phoenix.</p>
+</article>
+<article class="proj">
+  <h3>Soque</h3>
+  <p class="when">FastAPI, Next.js · <a href="https://github.com/thapasamir/soque">github.com/thapasamir/soque</a></p>
+  <p>An AI-powered social media scheduler, built with FastAPI and Next.js.</p>
+</article>
+{% endcapture %}
+{% include window.html id="projects" class="doc" title="projects.md" x=190 y=90 w=660 content=c %}
 
 {% capture c %}
 <div class="files-h"><span></span><span>Name</span><span>Date</span></div>
@@ -111,8 +161,8 @@ desk: true
 <p>Email is the easiest way to reach me.</p>
 <p class="mail"><a href="mailto:samirthapa61622845@gmail.com">samirthapa61622845@gmail.com</a></p>
 <p>GitHub: <a href="https://github.com/thapasamir">github.com/thapasamir</a><br>LinkedIn: <a href="https://www.linkedin.com/in/samir-thapa-73a9a31b6">linkedin.com/in/samir-thapa-73a9a31b6</a></p>
-<p class="when">I'm in Kathmandu (UTC+5:45) and have worked remotely with teams in the US and Australia.</p>
-<p class="actions"><a class="btn" href="{{ '/cv/Samir_Thapa_CV.pdf' | relative_url }}?v=20261124" download>Download CV</a></p>
+<p class="when">I'm in Kathmandu (UTC+5:45), open to remote work, and have worked with teams in the US and Australia.</p>
+<p class="actions"><a class="btn" href="{{ '/cv/Samir_Thapa_CV.pdf' | relative_url }}?v=20261129" download>Download CV</a></p>
 {% endcapture %}
 {% include window.html id="contact" title="contact.txt" x=110 y=210 w=400 content=c %}
 
