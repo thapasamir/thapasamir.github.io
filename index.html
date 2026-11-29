@@ -14,6 +14,7 @@ desk: true
   <a class="ico" href="#job-a5" data-win="experience"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Experience</span></a>
   <a class="ico" href="#skills" data-win="skills"><svg aria-hidden="true"><use href="#i-chip"/></svg><span>Skills</span></a>
   <a class="ico" href="#projects" data-win="projects"><svg aria-hidden="true"><use href="#i-term"/></svg><span>Projects</span></a>
+  <a class="ico" href="#games" data-win="games"><svg aria-hidden="true"><use href="#i-pad"/></svg><span>Games</span></a>
   <a class="ico" href="#writing" data-win="writing"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Writing</span></a>
   <a class="ico" href="#contact" data-win="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></a>
   <a class="ico trash-ico" href="#trash" data-win="trash"><svg aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span></a>
@@ -143,6 +144,179 @@ desk: true
 </article>
 {% endcapture %}
 {% include window.html id="projects" class="doc" title="projects.md" x=190 y=90 w=660 content=c %}
+
+{% capture c %}
+<div class="files-h"><span></span><span>Name</span><span>Kind</span></div>
+<ul class="files">
+  <li><a class="file" href="#minesweeper" data-win="minesweeper"><svg aria-hidden="true"><use href="#i-bomb"/></svg><span>Minesweeper</span><span class="fk">Puzzle</span></a></li>
+  <li><a class="file" href="#tetris" data-win="tetris"><svg aria-hidden="true"><use href="#i-blocks"/></svg><span>Tetris</span><span class="fk">Falling blocks</span></a></li>
+  <li><a class="file" href="#snake" data-win="snake"><svg aria-hidden="true"><use href="#i-snake"/></svg><span>Snake</span><span class="fk">Arcade</span></a></li>
+  <li><a class="file" href="#g2048" data-win="g2048"><svg aria-hidden="true"><use href="#i-tile"/></svg><span>2048</span><span class="fk">Number puzzle</span></a></li>
+  <li><a class="file" href="#memory" data-win="memory"><svg aria-hidden="true"><use href="#i-cards"/></svg><span>Memory match</span><span class="fk">Cards</span></a></li>
+  <li><a class="file" href="#flappy" data-win="flappy"><svg aria-hidden="true"><use href="#i-packet"/></svg><span>Flappy Packet</span><span class="fk">Arcade</span></a></li>
+  <li><a class="file" href="#pong" data-win="pong"><svg aria-hidden="true"><use href="#i-pong"/></svg><span>Pong</span><span class="fk">Arcade</span></a></li>
+  <li><a class="file" href="#tictactoe" data-win="tictactoe"><svg aria-hidden="true"><use href="#i-ttt"/></svg><span>Tic-tac-toe</span><span class="fk">Strategy</span></a></li>
+</ul>
+{% endcapture %}
+{% include window.html id="games" class="folder folder-only-desk flush" title="games/" x=240 y=110 w=420 content=c status="8 games" %}
+
+{% capture c %}
+<div class="game ms" data-game="minesweeper">
+  <div class="g-bar">
+    <span class="lcd" id="ms-mines" aria-label="Mines left">010</span>
+    <button class="g-face" id="ms-face" type="button" aria-label="New game">:)</button>
+    <span class="lcd" id="ms-time" aria-label="Time">000</span>
+  </div>
+  <div class="g-opts">
+    <label>Level <select id="ms-level"><option value="9">Beginner 9x9</option><option value="16">Intermediate 16x16</option></select></label>
+    <button type="button" class="g-btn" id="ms-flag" aria-pressed="false">Flag mode</button>
+    <span id="ms-best" class="g-best"></span>
+  </div>
+  <div class="ms-board" id="ms-board" role="grid" aria-label="Minesweeper board"></div>
+  <p class="g-help">Click to dig. Right-click or press and hold to flag. Click a number to clear around it once you have placed that many flags.</p>
+</div>
+{% endcapture %}
+{% include window.html id="minesweeper" class="game-win folder-only-desk" title="minesweeper.app" x=280 y=40 w=470 content=c %}
+
+{% capture c %}
+<div class="game tt" data-game="tetris">
+  <div class="tt-wrap">
+    <div class="g-stage">
+      <canvas id="tt-canvas" aria-label="Tetris board"></canvas>
+      <div class="g-overlay" id="tt-overlay"><p class="g-title">Tetris</p><p class="g-sub">Press Space or tap Start</p><button type="button" class="btn g-start">Start</button></div>
+    </div>
+    <div class="tt-side">
+      <div><p class="g-label">Next</p><canvas id="tt-next" aria-label="Next piece"></canvas></div>
+      <dl class="g-stats">
+        <div><dt>Score</dt><dd id="tt-score">0</dd></div>
+        <div><dt>Lines</dt><dd id="tt-lines">0</dd></div>
+        <div><dt>Level</dt><dd id="tt-level">1</dd></div>
+        <div><dt>Best</dt><dd id="tt-best">0</dd></div>
+      </dl>
+      <button type="button" class="g-btn" id="tt-pause">Pause</button>
+      <button type="button" class="g-btn" id="tt-new">New game</button>
+    </div>
+  </div>
+  <div class="g-pad tt-pad" aria-label="Touch controls">
+    <button type="button" data-k="ArrowLeft" aria-label="Left">&#9664;</button>
+    <button type="button" data-k="ArrowUp" aria-label="Rotate">&#8635;</button>
+    <button type="button" data-k="ArrowDown" aria-label="Down">&#9660;</button>
+    <button type="button" data-k="ArrowRight" aria-label="Right">&#9654;</button>
+    <button type="button" data-k=" " aria-label="Drop">DROP</button>
+  </div>
+  <p class="g-help tt-help">Arrows move, Up or X rotates, Z rotates back, Space drops, P pauses.</p>
+</div>
+{% endcapture %}
+{% include window.html id="tetris" class="game-win folder-only-desk" title="tetris.app" x=300 y=20 w=520 content=c %}
+
+{% capture c %}
+<div class="game sn" data-game="snake">
+  <div class="g-bar">
+    <span class="g-info">Score <b id="sn-score">0</b></span>
+    <span class="g-info">Best <b id="sn-best">0</b></span>
+    <button type="button" class="g-btn" id="sn-pause">Pause</button>
+    <button type="button" class="g-btn" id="sn-new">New game</button>
+  </div>
+  <div class="g-stage">
+    <canvas id="sn-canvas" aria-label="Snake board"></canvas>
+    <div class="g-overlay" id="sn-overlay"><p class="g-title">Snake</p><p class="g-sub">Press an arrow key or tap Start</p><button type="button" class="btn g-start">Start</button></div>
+  </div>
+  <div class="g-pad sn-pad" aria-label="Touch controls">
+    <button type="button" data-k="ArrowUp" aria-label="Up" style="grid-area:u">&#9650;</button>
+    <button type="button" data-k="ArrowLeft" aria-label="Left" style="grid-area:l">&#9664;</button>
+    <button type="button" data-k="ArrowDown" aria-label="Down" style="grid-area:d">&#9660;</button>
+    <button type="button" data-k="ArrowRight" aria-label="Right" style="grid-area:r">&#9654;</button>
+  </div>
+  <p class="g-help">Arrow keys or WASD to steer, P to pause. Swipe on a touch screen.</p>
+</div>
+{% endcapture %}
+{% include window.html id="snake" class="game-win folder-only-desk" title="snake.app" x=320 y=50 w=470 content=c %}
+
+{% capture c %}
+<div class="game g2" data-game="g2048">
+  <div class="g-bar">
+    <span class="g-info">Score <b id="g2-score">0</b></span>
+    <span class="g-info">Best <b id="g2-best">0</b></span>
+    <button type="button" class="g-btn" id="g2-new">New game</button>
+  </div>
+  <div class="g-stage g2-stage">
+    <div class="g2-board" id="g2-board" aria-label="2048 board">
+      <span class="c2"></span><span class="c2"></span><span class="c2"></span><span class="c2"></span>
+      <span class="c2"></span><span class="c2"></span><span class="c2"></span><span class="c2"></span>
+      <span class="c2"></span><span class="c2"></span><span class="c2"></span><span class="c2"></span>
+      <span class="c2"></span><span class="c2"></span><span class="c2"></span><span class="c2"></span>
+    </div>
+    <div class="g-overlay" id="g2-overlay" hidden><p class="g-title">Game over</p><p class="g-sub"></p><button type="button" class="btn g-start">Play again</button></div>
+  </div>
+  <p class="g-help">Slide tiles with the arrow keys or WASD, or swipe. Tiles with the same number merge. Reach 2048.</p>
+</div>
+{% endcapture %}
+{% include window.html id="g2048" class="game-win folder-only-desk" title="2048.app" x=330 y=30 w=440 content=c %}
+
+{% capture c %}
+<div class="game mem" data-game="memory">
+  <div class="g-bar">
+    <span class="g-info">Moves <b id="mem-moves">0</b></span>
+    <span class="g-info">Time <b id="mem-time">0</b></span>
+    <span class="g-info">Best <b id="mem-best">-</b></span>
+    <button type="button" class="g-btn" id="mem-new">New game</button>
+  </div>
+  <div class="mem-board" id="mem-board" role="grid" aria-label="Memory cards"></div>
+  <p class="g-msg" id="mem-msg" aria-live="polite">Find all 8 pairs.</p>
+</div>
+{% endcapture %}
+{% include window.html id="memory" class="game-win folder-only-desk" title="memory.app" x=350 y=40 w=440 content=c %}
+
+{% capture c %}
+<div class="game fp" data-game="flappy">
+  <div class="g-bar">
+    <span class="g-info">Score <b id="fp-score">0</b></span>
+    <span class="g-info">Best <b id="fp-best">0</b></span>
+    <button type="button" class="g-btn" id="fp-pause">Pause</button>
+  </div>
+  <div class="g-stage">
+    <canvas id="fp-canvas" aria-label="Flappy Packet"></canvas>
+    <div class="g-overlay" id="fp-overlay"><p class="g-title">Flappy Packet</p><p class="g-sub">Space, click or tap to flap</p><button type="button" class="btn g-start">Start</button></div>
+  </div>
+  <div class="g-pad fp-pad" aria-label="Touch controls"><button type="button" data-k=" " aria-label="Flap">FLAP</button></div>
+  <p class="g-help">Get the packet through the firewall gaps. Space, Up or click to flap. P pauses.</p>
+</div>
+{% endcapture %}
+{% include window.html id="flappy" class="game-win folder-only-desk" title="flappy-packet.app" x=370 y=20 w=420 content=c %}
+
+{% capture c %}
+<div class="game pg" data-game="pong">
+  <div class="g-bar">
+    <span class="g-info">First to 7 wins</span>
+    <button type="button" class="g-btn" id="pg-pause">Pause</button>
+    <button type="button" class="g-btn" id="pg-new">New game</button>
+  </div>
+  <div class="g-stage">
+    <canvas id="pg-canvas" aria-label="Pong"></canvas>
+    <div class="g-overlay" id="pg-overlay"><p class="g-title">Pong</p><p class="g-sub">Move with the mouse, your finger, or W and S</p><button type="button" class="btn g-start">Start</button></div>
+  </div>
+  <p class="g-help">You are the left paddle. Hits at the paddle's edge send the ball at a sharper angle, and it speeds up each rally.</p>
+</div>
+{% endcapture %}
+{% include window.html id="pong" class="game-win folder-only-desk" title="pong.app" x=390 y=50 w=540 content=c %}
+
+{% capture c %}
+<div class="game ttt" data-game="tictactoe">
+  <div class="g-opts">
+    <label>Computer <select id="ttt-level"><option value="hard">Unbeatable</option><option value="easy">Easy</option></select></label>
+    <label>Starts <select id="ttt-first"><option value="you">You (X)</option><option value="cpu">Computer (O)</option></select></label>
+  </div>
+  <p class="g-msg" id="ttt-status" aria-live="polite">Your turn.</p>
+  <div class="ttt-board" id="ttt-board" role="grid" aria-label="Tic-tac-toe board"></div>
+  <div class="g-bar ttt-foot">
+    <span class="g-info">Wins <b id="ttt-w">0</b></span>
+    <span class="g-info">Draws <b id="ttt-d">0</b></span>
+    <span class="g-info">Losses <b id="ttt-l">0</b></span>
+    <button type="button" class="g-btn" id="ttt-new">New game</button>
+  </div>
+</div>
+{% endcapture %}
+{% include window.html id="tictactoe" class="game-win folder-only-desk" title="tictactoe.app" x=410 y=60 w=400 content=c %}
 
 {% capture c %}
 <div class="files-h"><span></span><span>Name</span><span>Date</span></div>

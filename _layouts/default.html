@@ -16,6 +16,6 @@
   {% if page.desk %}{% include menubar-desk.html %}{% include boot.html %}{% else %}{% include menubar.html %}{% endif %}
   {{ content }}
   <script src="{{ '/js/clock.js' | relative_url }}"></script>
-  {% if page.desk %}<script src="{{ '/js/desktop.js' | relative_url }}"></script>{% endif %}
+  {% if page.desk %}<script src="{{ '/js/desktop.js' | relative_url }}"></script><script src="{{ '/js/games.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>

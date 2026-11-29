@@ -16,6 +16,9 @@
   wins.forEach(function (w) { byId[w.id] = w; });
   var z = 10;
 
+  /* keep receiving pointer events while dragging; ignore pointers that are already gone */
+  function capture(el, e) { try { el.setPointerCapture(e.pointerId); } catch (err) {} }
+
   function isDesk() { return root.classList.contains('desk'); }
   function isPhone() { return root.classList.contains('phone'); }
   function visible() { return wins.filter(function (w) { return !w.hidden; }); }
@@ -104,7 +107,8 @@
   }
 
   function iconFor(id) {
-    var key = (id === 'job-a5' || id === 'job-varicon' || id === 'education') ? 'experience' : id;
+    var key = (id === 'job-a5' || id === 'job-varicon' || id === 'education') ? 'experience'
+      : (['minesweeper', 'tetris', 'snake', 'g2048', 'memory', 'flappy', 'pong', 'tictactoe'].indexOf(id) >= 0) ? 'games' : id;
     var ic = document.querySelector('.ico[data-win="' + key + '"]');
     return ic && ic.querySelector('svg');
   }
@@ -114,6 +118,7 @@
     if (!w) return;
     var wasHidden = w.hidden;
     w.hidden = false;
+    if (wasHidden) w.dispatchEvent(new Event('winopen'));
     if (isDesk()) place(w);
     focusWin(w);
     hideHint();
@@ -136,6 +141,7 @@
   function hide(w, animate, cb) {
     if (w.classList.contains('zoomed')) restoreGeometry(w);
     w.classList.remove('active');
+    w.dispatchEvent(new Event('winclose'));
     var motion = animate && !reduce.matches;
     if (motion && isPhone()) {
       w.classList.add('closing');
@@ -246,7 +252,7 @@
       if (!isDesk() || e.button !== 0) return;
       down = true; ic._moved = false;
       sx = e.clientX; sy = e.clientY; ox = ic.offsetLeft; oy = ic.offsetTop;
-      ic.setPointerCapture(e.pointerId);
+      capture(ic, e);
     });
     ic.addEventListener('pointermove', function (e) {
       if (!down) return;
@@ -312,7 +318,7 @@
       if (!isDesk() || e.target.closest('.x,.z') || w.classList.contains('zoomed')) return;
       mode = 'move'; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop;
       w.classList.add('drag');
-      tb.setPointerCapture(e.pointerId);
+      capture(tb, e);
     });
     tb.addEventListener('pointermove', function (e) {
       if (mode !== 'move') return;
@@ -329,7 +335,7 @@
       e.stopPropagation();
       mode = 'size'; sx = e.clientX; sy = e.clientY; ow = w.offsetWidth; oh = w.offsetHeight;
       focusWin(w);
-      grip.setPointerCapture(e.pointerId);
+      capture(grip, e);
     });
     grip.addEventListener('pointermove', function (e) {
       if (mode !== 'size') return;
@@ -352,7 +358,7 @@
         e.stopPropagation();
         on = true; hx = e.clientX; hy = e.clientY; hw = w.offsetWidth; hh = w.offsetHeight; hl = w.offsetLeft;
         focusWin(w);
-        h.setPointerCapture(e.pointerId);
+        capture(h, e);
       });
       h.addEventListener('pointermove', function (e) {
         if (!on) return;
@@ -471,6 +477,7 @@
       else if (act === 'zoom' && a) zoom(a);
       else if (act === 'closeall') closeAll();
       else if (act === 'cleanup') layoutIcons(true);
+      else if (act === 'sound') document.dispatchEvent(new Event('togglesound'));
       else if (act === 'restart') restart();
     });
   });
