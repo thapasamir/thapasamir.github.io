@@ -32,6 +32,7 @@ layout: default
         {% if page.previous %}<a class="tbtn" href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
         {% if page.next %}<a class="tbtn" href="{{ page.next.url | relative_url }}">{{ page.next.title }} &rarr;</a>{% endif %}
       </nav>
+      <p class="pn-share"><a class="tbtn" href="{{ '/blog/' | relative_url }}">&larr; All writing</a> <a class="tbtn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}" target="_blank" rel="noopener">Share on LinkedIn</a> <a class="tbtn" href="{{ '/blog/feed.xml' | relative_url }}">RSS</a></p>
     </div>
     <div class="docbar" aria-hidden="true">
       <span class="docbar-sec" id="docbar-sec">{{ page.title }}</span>

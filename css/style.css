@@ -268,6 +268,7 @@ html:not(.desk) .trash-win{display:none}
 .docbar-pct{flex:none;width:34px;text-align:right}
 
 .pn{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:18px;border-top:var(--bw) dashed var(--dots)}
+.pn-share{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
 .alert{max-width:440px;margin:40px auto}
 
 @media(max-width:860px){.post-grid{grid-template-columns:minmax(0,1fr)}.outline{display:none}.post .body{padding:22px 18px 16px}.post .body h1{font-size:23px}.prose{font-size:16.5px}.prose blockquote{padding-left:56px}}

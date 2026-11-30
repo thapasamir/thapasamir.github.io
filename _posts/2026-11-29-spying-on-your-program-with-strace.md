@@ -10,6 +10,14 @@ Some programs fail with a message that tells you nothing. "Config not found." Fo
 
 That is what `strace` does. It works on Linux, it works on any program, and you do not need to know what the program was written in.
 
+If you only read one thing, make it this. To see every file a program tried to open and could not find:
+
+```console
+$ strace -f -e trace=file ./your-program 2>&1 | grep ENOENT
+```
+
+The rest of this post explains what that prints and how to use the same tool for network calls, hangs and slow calls.
+
 ## What it shows you
 
 A program cannot touch the disk, the network or memory by itself. It has to ask the kernel, and each of those requests is called a system call. Open a file, read from it, connect to a server, start another program: all of these are system calls.
