@@ -444,3 +444,18 @@ html.phone .sn-pad{display:grid}
 @media(pointer:coarse){.g-pad{display:flex}.sn-pad{display:grid}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* diagrams inside posts */
+.fig{margin:28px 0}
+.fig svg{display:block;width:100%;height:auto;background:var(--win);border:var(--bw) solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.fig text{font:13px ui-monospace,Menlo,monospace;fill:var(--ink)}
+.fig .small{font-size:12px;fill:var(--muted)}
+.fig .h{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+.fig .box{fill:var(--tint);stroke:var(--ink);stroke-width:3}
+.fig .hl{fill:#f3d9c4}
+.fig .sock{fill:var(--acc)}
+.fig .pipe{fill:#f3d9c4;stroke:var(--ink);stroke-width:3}
+.fig .lost{fill:var(--win);stroke-dasharray:6 5}
+.fig .arrow{stroke:var(--ink);stroke-width:3;fill:none}
+.fig figcaption{font:12px/1.5 var(--font-ui);margin-top:12px;color:var(--muted)}
+@media(max-width:640px){.fig svg{box-shadow:none}}
