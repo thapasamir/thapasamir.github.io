@@ -9,6 +9,14 @@ lang: en
 author:
   name: Samir Thapa
 
+locale: en_US
+social:
+  type: Person
+  name: Samir Thapa
+  links:
+    - https://github.com/thapasamir
+    - https://www.linkedin.com/in/samir-thapa-73a9a31b6
+
 permalink: /blog/:title/
 markdown: kramdown
 highlighter: rouge
@@ -20,6 +28,12 @@ plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /img/og/default.png
 
 feed:
   path: /blog/feed.xml

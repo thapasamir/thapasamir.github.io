@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
+  {% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
+  {% if page.desk %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Samir Thapa","url":"{{ site.url }}/","jobTitle":"Backend Engineer","image":"{{ '/img/og/default.png' | absolute_url }}","address":{"@type":"PostalAddress","addressLocality":"Kathmandu","addressCountry":"NP"},"knowsAbout":["Python","Node.js","AWS","Backend engineering","Multi-tenant SaaS","Distributed systems"],"sameAs":["https://github.com/thapasamir","https://www.linkedin.com/in/samir-thapa-73a9a31b6"]}</script>{% endif %}
   {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
