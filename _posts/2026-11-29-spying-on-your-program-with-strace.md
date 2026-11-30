@@ -3,6 +3,7 @@ layout: post
 title: Spying on your program with strace
 description: How to see which files, networks and commands a Linux program really touches, without reading its source code.
 tags: [linux, debugging]
+image: /img/og/strace.png
 ---
 
 Some programs fail with a message that tells you nothing. "Config not found." Found where? "Connection refused." To what? You can read the source, if you have it and if you know the language. Or you can ask the operating system what the program actually did.
